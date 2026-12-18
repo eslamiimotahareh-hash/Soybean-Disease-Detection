@@ -1,0 +1,264 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --dark: #102c22;
+    --green: #176b4b;
+    --emerald: #24966b;
+    --light: #eff7f1;
+    --gold: #d6b56d;
+    --white: #ffffff;
+    --text: #243b30;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f7f3;
+    color: var(--text);
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+
+.navbar {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--dark);
+    color: white;
+}
+
+.brand {
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.brand span:last-child {
+    color: var(--gold);
+}
+
+.brand-icon {
+    margin-right: 7px;
+}
+
+.language {
+    display: flex;
+    gap: 9px;
+}
+
+.language a {
+    color: #dce9df;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.language a.active {
+    background: var(--emerald);
+    color: white;
+}
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #102c22, #176b4b);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 40px #173d2b22;
+}
+
+.hero-tag {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(25px, 4vw, 39px);
+    margin: 25px 0 12px;
+}
+
+.hero p {
+    color: #e1eee5;
+    font-size: 17px;
+}
+
+.hero-sub {
+    color: #c7d8ce;
+    font-size: 13px;
+}
+
+.form-card {
+    background: white;
+    margin-top: 35px;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px #193b2910;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.title-icon {
+    width: 52px;
+    height: 52px;
+    background: #e7f4eb;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+.section-title h2 {
+    font-size: 19px;
+    margin: 0 0 5px;
+}
+
+.section-title p {
+    color: #819087;
+    font-size: 13px;
+    margin: 0;
+}
+
+.fields-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.field select {
+    width: 100%;
+    height: 47px;
+    border: 1px solid #dce8df;
+    border-radius: 10px;
+    padding: 0 12px;
+    background: #fbfdfb;
+    font-family: inherit;
+    color: #334b3c;
+    outline: none;
+}
+
+.field select:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px #24966b18;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 35px;
+    height: 55px;
+    background: linear-gradient(110deg, #176b4b, #24966b);
+    border: none;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #176b4b35;
+}
+
+.result {
+    margin-top: 30px;
+    padding: 28px;
+    text-align: center;
+    background: #edf7ef;
+    border: 1px solid #cce6d2;
+    border-radius: 18px;
+}
+
+.result-icon {
+    font-size: 35px;
+}
+
+.result h3 {
+    color: var(--green);
+    font-size: 23px;
+}
+
+.confidence {
+    color: var(--green);
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.notice {
+    color: #66786c;
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.error {
+    margin-top: 20px;
+    color: #a12d2d;
+    background: #fff0f0;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    color: #87958b;
+    font-size: 12px;
+    padding: 35px;
+}
+
+@media(max-width: 750px) {
+    .fields-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+}
+
+@media(max-width: 480px) {
+    .fields-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .language a {
+        padding: 7px;
+    }
+}

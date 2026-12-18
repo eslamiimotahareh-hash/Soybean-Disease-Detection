@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="{{ 'fa' if lang == 'fa' else 'en' }}" dir="{{ 'rtl' if lang == 'fa' else 'ltr' }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Soybean Disease Diagnosis</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary-dark:#1b4d2b;--primary:#256d3a;--primary-light:#3d8e52;--accent:#64b674;--bg-body:#e3efe0;--bg-card:#fff;--bg-input:#f2f9f0;--text-main:#1a3b22;--text-muted:#557a5c;--border:#b8d8b9;--shadow:0 10px 30px rgba(27,77,43,.15);--radius-lg:24px;--radius-md:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:18px}
+body{color:var(--text-main);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:1rem;line-height:1.8;background-color:var(--bg-body);background-image:radial-gradient(circle at 10% 20%,#d1e8cc 0,transparent 40%),radial-gradient(circle at 90% 80%,#d8ecd3 0,transparent 40%);background-attachment:fixed;overflow-x:hidden}
+body[dir="ltr"]{font-family:Inter,Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button,select,textarea{font:inherit}
+.topbar{min-height:80px;padding:10px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #cde5cb;position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:15px;color:var(--primary-dark);font-size:1.3rem;font-weight:900}
+.brand-logo{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:linear-gradient(145deg,#3d8e52,#1b4d2b);color:#fff;font-size:1.6rem;box-shadow:0 6px 15px rgba(27,77,43,.3)}
+.top-actions{display:flex;align-items:center;gap:25px}
+.status{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:1rem;font-weight:700}
+.status-dot{width:12px;height:12px;border-radius:50%;background:#4caf50;box-shadow:0 0 0 5px rgba(76,175,80,.2);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,175,80,.4)}70%{box-shadow:0 0 0 8px rgba(76,175,80,0)}100%{box-shadow:0 0 0 0 rgba(76,175,80,0)}}
+.language-switch{display:flex;gap:5px;padding:5px;border:1px solid #cde5cb;border-radius:12px;background:#eef7ec}
+.language-switch a{padding:8px 18px;border-radius:8px;color:var(--primary);font-weight:800;font-size:1rem;transition:.3s}
+.language-switch a.active{background:var(--primary);color:#fff;box-shadow:0 4px 10px rgba(37,109,58,.3)}
+.hero{position:relative;padding:100px 5% 120px;text-align:center;background:linear-gradient(135deg,rgba(27,77,43,.9),rgba(61,142,82,.8)),url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2070&auto=format&fit=crop') center/cover;color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:50px;background:linear-gradient(to top right,var(--bg-body) 49%,transparent 50%),linear-gradient(to top left,var(--bg-body) 49%,transparent 50%);background-size:50.5% 100%;background-repeat:no-repeat;background-position:left,right;z-index:1}
+.hero-leaf-container{position:absolute;left:5%;top:50%;transform:translateY(-50%);z-index:2}
+.animated-branch{width:220px;height:auto;filter:drop-shadow(5px 15px 20px rgba(0,0,0,.4));animation:swayBranch 6s ease-in-out infinite;transform-origin:bottom center}
+@keyframes swayBranch{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.hero-content{position:relative;z-index:3;max-width:900px;margin:0 auto}
+.hero h1{margin:0;font-size:3.8rem;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.5);line-height:1.3;letter-spacing:-1px}
+.container{width:min(1400px,95%);margin:-50px auto 50px;position:relative;z-index:5}
+.welcome-banner{background:linear-gradient(90deg,#fff,#f0f8ee);border-radius:var(--radius-lg);padding:25px 35px;display:flex;align-items:center;justify-content:center;gap:20px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:30px;text-align:center}
+.welcome-banner h2{font-size:1.8rem;color:var(--primary-dark);margin-bottom:5px;font-weight:900}
+.welcome-banner p{font-size:1.1rem;color:var(--text-muted);font-weight:600}
+.main-layout{display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:start}
+.form-section{background:var(--bg-card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.section-header{background:linear-gradient(90deg,#e3f2df,#f4fbf3);padding:22px 30px;display:flex;align-items:center;gap:12px;font-weight:900;color:var(--primary-dark);font-size:1.5rem;border-bottom:1px solid #cce5c9}
+.section-body{padding:30px}
+.progress-container{margin-bottom:30px;background:#f0f8ee;padding:20px;border-radius:var(--radius-md);border:1px solid #d8ebd6}
+.progress-info{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:900;color:var(--primary);margin-bottom:15px}
+.progress-count{background:#cce5c9;padding:3px 15px;border-radius:20px;color:var(--primary-dark)}
+.progress-track{height:14px;background:#d4e8d1;border-radius:10px;position:relative}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#3d8e52,#64b674);border-radius:10px;transition:width .4s ease}
+.progress-leaf{position:absolute;top:50%;transform:translateY(-50%);font-size:1.8rem;line-height:1;transition:all .4s ease;z-index:2;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));pointer-events:none}
+body[dir="rtl"] .progress-leaf{right:0;left:auto;margin-right:-10px}
+body[dir="ltr"] .progress-leaf{left:0;right:auto;margin-left:-10px}
+.fields-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.form-group{display:flex;flex-direction:column}
+.form-group label{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--primary-dark);margin-bottom:10px;font-size:1.1rem}
+.num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:#e3f2df;color:var(--primary);border-radius:10px;font-size:1rem;border:1px solid #cce5c9;font-weight:900}
+select{width:100%;padding:16px 18px;border:2px solid #cce5c9;border-radius:var(--radius-md);background:var(--bg-input);color:var(--primary-dark);font-size:1.1rem;font-weight:600;outline:none;transition:all .2s;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23256d3a%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");background-repeat:no-repeat;background-position:left 18px center;background-size:14px}
+body[dir="ltr"] select{background-position:right 18px center}
+select:focus{border-color:var(--primary-light);box-shadow:0 0 0 5px rgba(61,142,82,.15);background-color:#fff}
+.description-area{margin-top:30px;background:#f7fcf6;padding:25px;border-radius:var(--radius-md);border:2px dashed #b8d8b9}
+.description-area label{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--primary-dark);margin-bottom:15px;font-size:1.2rem}
+textarea{width:100%;min-height:140px;padding:18px;border:2px solid #cce5c9;border-radius:var(--radius-md);background:#fff;resize:vertical;outline:none;font-size:1.1rem;font-weight:500;transition:border .2s}
+textarea:focus{border-color:var(--primary-light)}
+.submit-btn{width:100%;margin-top:20px;padding:20px;background:linear-gradient(110deg,#3d8e52,#1b4d2b);color:#fff;border:none;border-radius:var(--radius-md);font-size:1.4rem;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(27,77,43,.3);transition:all .3s;display:flex;align-items:center;justify-content:center;gap:12px}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(27,77,43,.4);background:linear-gradient(110deg,#4aa862,#256d3a)}
+.sidebar{display:flex;flex-direction:column;gap:25px}
+.side-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.side-title{display:flex;align-items:center;gap:12px;font-size:1.4rem;font-weight:900;color:var(--primary-dark);margin-bottom:25px;padding-bottom:15px;border-bottom:2px solid #e3f2df}
+.step-item{display:flex;gap:15px;margin-bottom:25px}
+.step-item:last-child{margin-bottom:0}
+.step-num{width:36px;height:36px;background:#e3f2df;color:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0;border:2px solid #cce5c9}
+.step-text h4{font-size:1.15rem;color:var(--primary-dark);margin-bottom:6px;font-weight:900}
+.step-text p{font-size:1rem;color:var(--text-muted);line-height:1.6;font-weight:500}
+.info-card{background:linear-gradient(135deg,#e3f2df,#f7fcf6);border:1px solid #b8d8b9}
+.info-card p{font-size:1.05rem;color:var(--primary);line-height:1.8;margin-bottom:20px;font-weight:600}
+.info-card .icon{font-size:3rem;text-align:end;opacity:.9;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.result-section{margin-top:40px;background:var(--bg-card);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;animation:slideUp .6s ease both}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.result-header{background:linear-gradient(90deg,#e3f2df,#f4fbf3);padding:22px 30px;font-weight:900;color:var(--primary-dark);font-size:1.5rem;display:flex;align-items:center;gap:12px}
+.result-body{padding:30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3f2df;background:#fbfdf9;flex-wrap:wrap;gap:25px}
+.result-label{color:var(--text-muted);font-weight:800;font-size:1.1rem}
+.disease-name{font-size:2.5rem;font-weight:900;color:var(--primary-dark);margin:8px 0;line-height:1.2}
+.english-name{color:var(--primary-light);font-size:1.2rem;font-weight:700}
+.confidence-box{background:#e3f2df;padding:25px 40px;border-radius:var(--radius-md);text-align:center;border:2px solid #cce5c9}
+.confidence-box strong{display:block;font-size:2.5rem;color:var(--primary-dark);font-weight:900;line-height:1.2}
+.confidence-box span{font-size:1rem;color:var(--text-muted);font-weight:800}
+.treatment-box{padding:30px}
+.treatment-box h3{color:var(--primary-dark);font-size:1.4rem;margin-bottom:15px;display:flex;align-items:center;gap:10px;font-weight:900}
+.treatment-summary{color:var(--text-main);font-size:1.1rem;margin-bottom:20px;line-height:1.8;font-weight:600}
+.treatment-box ul{padding-right:25px;color:var(--primary);font-size:1.05rem;font-weight:500}
+body[dir="ltr"] .treatment-box ul{padding-right:0;padding-left:25px}
+.treatment-box li{margin-bottom:12px}
+.result-warning{margin:0 30px 30px;padding:20px 25px;background:#fff8df;border:1px solid #fcecb6;border-radius:var(--radius-md);color:#8c7638;font-size:1rem;line-height:1.8;font-weight:600}
+.error-box{margin-top:25px;padding:20px;background:#fff0e9;border:2px solid #e6b9a8;border-radius:var(--radius-md);color:#a64d35;font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:12px}
+.footer{text-align:center;padding:40px 20px;color:var(--primary);font-size:1rem;background:#d8ebd6;border-top:1px solid #b8d8b9}
+.footer strong{display:block;color:var(--primary-dark);font-size:1.3rem;margin-bottom:8px;font-weight:900}
+.footer small{display:block;margin-top:8px;opacity:.8;font-weight:600}
+@media (max-width:1100px){.main-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.animated-branch{width:160px}.hero h1{font-size:2.8rem}}
+@media (max-width:768px){html{font-size:16px}.topbar{flex-wrap:wrap;justify-content:center;padding:15px}.hero h1{font-size:2rem}.fields-grid{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr}.result-body{flex-direction:column;align-items:flex-start}.confidence-box{width:100%}.welcome-banner{flex-direction:column;padding:20px}.section-header,.result-header{font-size:1.2rem;padding:18px 20px}.section-body{padding:20px}.hero-leaf-container{left:-20px;opacity:.4}.animated-branch{width:120px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+    <div class="brand"><span class="brand-logo">🌱</span><span>{{ 'سامانه هوشمند تشخیص بیماری سویا' if lang == 'fa' else 'Smart Soybean Diagnosis' }}</span></div>
+    <div class="top-actions">
+        <span class="status"><span class="status-dot"></span>{{ 'سامانه آماده تحلیل است' if lang == 'fa' else 'System ready' }}</span>
+        <nav class="language-switch"><a href="{{ url_for('change_language', lang='fa') }}" class="{{ 'active' if lang == 'fa' else '' }}">فارسی</a><a href="{{ url_for('change_language', lang='en') }}" class="{{ 'active' if lang == 'en' else '' }}">English</a></nav>
+    </div>
+</div>
+<header class="hero">
+    <div class="hero-leaf-container">
+        <svg class="animated-branch" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="l1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8e6a8"/><stop offset="1" stop-color="#1b4d2b"/></linearGradient><linearGradient id="l2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8bc98e"/><stop offset="1" stop-color="#256d3a"/></linearGradient></defs>
+            <path d="M100,250 Q90,150 110,20" fill="none" stroke="#4a7c59" stroke-width="5" stroke-linecap="round"/><path d="M95,200 C50,200 30,160 35,130 C70,130 90,160 95,200 Z" fill="url(#l1)" stroke="#1b4d2b" stroke-width="2"/><path d="M102,180 C150,180 170,140 165,110 C130,110 110,140 102,180 Z" fill="url(#l2)" stroke="#1b4d2b" stroke-width="2"/><path d="M100,130 C60,120 45,80 50,50 C80,55 95,85 100,130 Z" fill="url(#l1)" stroke="#1b4d2b" stroke-width="2"/><path d="M105,100 C140,90 155,55 150,25 C120,30 110,60 105,100 Z" fill="url(#l2)" stroke="#1b4d2b" stroke-width="2"/><path d="M110,40 C100,15 115,-5 130,-10 C140,10 130,30 110,40 Z" fill="url(#l1)" stroke="#1b4d2b" stroke-width="2"/>
+        </svg>
+    </div>
+    <div class="hero-content"><h1>{{ 'سامانه هوشمند تشخیص بیماری سویا' if lang == 'fa' else 'Smart Soybean Disease Diagnosis' }}</h1></div>
+</header>
+<main class="container">
+    <div class="welcome-banner"><span style="font-size: 3rem; line-height: 1;">🌿</span><div><h2>{{ 'به دنیای هوشمند سلامت گیاهان خوش آمدید' if lang == 'fa' else 'Welcome to Smart Plant Health' }}</h2><p>{{ 'ویژگی‌های گیاه را انتخاب کنید و نتیجه تحلیل را مشاهده کنید.' if lang == 'fa' else 'Select plant features and view your analysis result.' }}</p></div></div>
+    <div class="main-layout">
+        <section class="form-section">
+            <div class="section-header"><span>🌿</span>{{ 'فرم اطلاعات و علائم گیاه' if lang == 'fa' else 'Plant Information and Symptoms' }}</div>
+            <div class="section-body">
+                <div class="progress-container">
+                    <div class="progress-info"><span>{{ 'میزان تکمیل فرم' if lang == 'fa' else 'Form Completion' }}</span><span class="progress-count" id="fieldCounter">{{ '۰ از ۱۰' if lang == 'fa' else '0 of 10' }}</span></div>
+                    <div class="progress-track"><div class="progress-bar" id="progressBar"></div><span class="progress-leaf" id="progressLeaf">🌿</span></div>
+                </div>
+                <form method="POST" action="/">
+                    <div class="fields-grid">
+                        {% for feature in features %}
+                        <div class="form-group">
+                            <label for="{{ feature.name }}"><span class="num-badge">{{ loop.index }}</span>{{ feature.label }}</label>
+                            <select name="{{ feature.name }}" id="{{ feature.name }}" required><option value="" selected disabled>{{ 'انتخاب کنید...' if lang == 'fa' else 'Please select...' }}</option>{% for raw_value, display_value in feature.options.items() %}<option value="{{ raw_value }}">{{ display_value }}</option>{% endfor %}</select>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="description-area">
+                        <label for="customer_description">📝 {{ 'توضیحات تکمیلی مشتری' if lang == 'fa' else 'Additional Customer Details' }}</label>
+                        <textarea id="customer_description" name="customer_description" placeholder="{{ 'اگر مشکل یا علائم دیگری مشاهده کرده‌اید، اینجا بنویسید...' if lang == 'fa' else 'Describe any other problems or symptoms here...' }}"></textarea>
+                        <button class="submit-btn" type="submit"><span>🔍</span>{{ 'تشخیص هوشمند بیماری گیاه' if lang == 'fa' else 'Smart Plant Disease Diagnosis' }}</button>
+                    </div>
+                </form>
+                {% if error %}<div class="error-box"><span>⚠️</span> {{ error }}</div>{% endif %}
+            </div>
+        </section>
+        <aside class="sidebar">
+            <div class="side-card">
+                <h3 class="side-title"><span>📋</span>{{ 'راهنمای استفاده' if lang == 'fa' else 'How to Use' }}</h3>
+                <div class="step-item"><span class="step-num">۱</span><div class="step-text"><h4>{{ 'بررسی وضعیت گیاه' if lang == 'fa' else 'Inspect the Plant' }}</h4><p>{{ 'نشانه‌های برگ، ساقه و ریشه را بررسی کنید.' if lang == 'fa' else 'Check leaves, stems, and roots.' }}</p></div></div>
+                <div class="step-item"><span class="step-num">۲</span><div class="step-text"><h4>{{ 'انتخاب ۱۰ ویژگی' if lang == 'fa' else 'Select 10 Features' }}</h4><p>{{ 'گزینه مناسب را در هر فیلد انتخاب کنید.' if lang == 'fa' else 'Choose the suitable option in each field.' }}</p></div></div>
+                <div class="step-item"><span class="step-num">۳</span><div class="step-text"><h4>{{ 'تحلیل و تشخیص' if lang == 'fa' else 'Analysis and Diagnosis' }}</h4><p>{{ 'نتیجه پیش‌بینی مدل را مشاهده کنید.' if lang == 'fa' else 'View the model prediction.' }}</p></div></div>
+                <div class="step-item"><span class="step-num">۴</span><div class="step-text"><h4>{{ 'مشاهده راهکارها' if lang == 'fa' else 'View Recommendations' }}</h4><p>{{ 'راهنمای مراقبت و مدیریت بیماری را بخوانید.' if lang == 'fa' else 'Review the disease management guide.' }}</p></div></div>
+            </div>
+            <div class="side-card info-card">
+                <h3 class="side-title"><span>🌱</span>{{ 'درباره سامانه' if lang == 'fa' else 'About the System' }}</h3>
+                <p>{{ 'این سامانه با استفاده از مدل یادگیری ماشین و ۱۰ ویژگی تشخیصی، وضعیت بیماری سویا را پیش‌بینی می‌کند.' if lang == 'fa' else 'This system uses machine learning and 10 diagnostic features to predict soybean conditions.' }}</p>
+                <div class="icon">🌿</div>
+            </div>
+        </aside>
+    </div>
+    {% if result %}
+    <section class="result-section">
+        <div class="result-header">📊 {{ 'گزارش هوشمند تحلیل گیاه' if lang == 'fa' else 'Smart Plant Analysis Report' }}</div>
+        <div class="result-body">
+            <div><div class="result-label">{{ 'بیماری یا وضعیت شناسایی‌شده' if lang == 'fa' else 'Identified Disease or Condition' }}</div><div class="disease-name">{{ result.name }}</div><div class="english-name">{{ result.en }}</div></div>
+            {% if confidence is not none %}<div class="confidence-box"><strong>{{ confidence }}٪</strong><span>{{ 'امتیاز خروجی مدل' if lang == 'fa' else 'Model Score' }}</span></div>{% endif %}
+        </div>
+        <div class="treatment-box">
+            <h3>🌿 {{ 'راهنمای مدیریت و مراقبت از گیاه' if lang == 'fa' else 'Plant Care and Management Guide' }}</h3>
+            <p class="treatment-summary">{{ result.summary }}</p>
+            <ul>{% for step in result.steps %}<li>{{ step }}</li>{% endfor %}</ul>
+        </div>
+        <div class="result-warning">{{ 'توجه: نتیجه، پیش‌بینی مدل براساس ۱۰ ویژگی انتخاب‌شده است و تشخیص قطعی محسوب نمی‌شود. امتیاز مدل احتمال قطعی ابتلا نیست. قبل از اقدام درمانی با کارشناس گیاه‌پزشکی مشورت کنید.' if lang == 'fa' else 'Note: This is a model prediction based on the 10 selected features, not a confirmed diagnosis. The model score is not a definitive probability of infection. Consult a crop specialist before treatment.' }}</div>
+    </section>
+    {% endif %}
+</main>
+<footer class="footer"><strong>{{ 'سامانه هوشمند تشخیص بیماری سویا' if lang == 'fa' else 'Smart Soybean Disease Diagnosis' }}</strong><div>{{ 'طراحی و توسعه با استفاده از Python، Flask و یادگیری ماشین' if lang == 'fa' else 'Developed using Python, Flask and Machine Learning' }}</div><small>{{ 'نسخه دو زبانه سامانه | فارسی و انگلیسی' if lang == 'fa' else 'Bilingual System | Persian and English' }}</small></footer>
+<script>
+(function () {
+    const selects = Array.from(document.querySelectorAll('.fields-grid select'));
+    const counter = document.getElementById('fieldCounter');
+    const progressBar = document.getElementById('progressBar');
+    const progressLeaf = document.getElementById('progressLeaf');
+    const lang = document.documentElement.lang;
+    
+    function persianNumber(number) { return String(number).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[digit]); }
+    
+    function updateProgress() {
+        const selected = selects.filter(select => select.value !== '').length;
+        const total = selects.length || 10;
+        const percentage = (selected / total) * 100;
+        
+        counter.textContent = lang === 'fa' ? `${persianNumber(selected)} از ${persianNumber(total)}` : `${selected} of ${total}`;
+        progressBar.style.width = `${percentage}%`;
+        
+        if (lang === 'fa') {
+            progressLeaf.style.right = `calc(${percentage}% - 10px)`;
+            progressLeaf.style.left = 'auto';
+        } else {
+            progressLeaf.style.left = `calc(${percentage}% - 10px)`;
+            progressLeaf.style.right = 'auto';
+        }
+    }
+    
+    selects.forEach(select => select.addEventListener('change', updateProgress));
+    updateProgress();
+})();
+</script>
+</body>
+</html>
